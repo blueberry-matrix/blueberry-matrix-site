@@ -11,8 +11,10 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const LINKS = [
   { label: "Vault", href: "/vault" },
   { label: "Stake", href: "/stake" },
+  { label: "Points", href: "/points" },
   { label: "Swap", href: "/swap" },
   { label: "Network", href: "/network" },
+  { label: "Tokenomics", href: "/tokenomics" },
   { label: "Governance", href: "/governance" },
 ];
 
