@@ -196,7 +196,7 @@ export type VaultConfig = {
 const WFUSE_VAULT_ADDRESS = (process.env.NEXT_PUBLIC_WFUSE_VAULT_ADDRESS ||
   "0xf1227c2419f3535d918B0174b7Df5AbC602d718e") as Address;
 const USDC_VAULT_ADDRESS = (process.env.NEXT_PUBLIC_USDC_VAULT_ADDRESS ||
-  "0x53968BA736439d7838E88e0F7BCb47A4d9C6955a") as Address;
+  "0x1d8E8039BB0579AbAD230f4B9Cc05dF8815c8b52") as Address;
 
 export const VAULTS: VaultConfig[] = [
   {
