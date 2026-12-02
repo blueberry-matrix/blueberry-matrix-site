@@ -15,6 +15,7 @@ import {
   ERC20_ABI,
   STAKING_ABI,
   STAKING_ADDRESS,
+  VAULT_ABI,
   isStakingConfigured,
 } from "@/config";
 import { useUsdPrice } from "@/utils/priceFeed";
@@ -107,11 +108,35 @@ export default function StakeForm() {
     query: { enabled: Boolean(account && configured) },
   });
 
+  const totalStakedAssetsRead = useReadContract({
+    address: BBWFUSE_ADDRESS,
+    abi: VAULT_ABI,
+    functionName: "convertToAssets",
+    args: [totalStakedRead.data ?? 0n],
+    query: {
+      enabled: Boolean(totalStakedRead.data),
+      refetchInterval: 12_000,
+    },
+  });
+
+  const stakedAssetsRead = useReadContract({
+    address: BBWFUSE_ADDRESS,
+    abi: VAULT_ABI,
+    functionName: "convertToAssets",
+    args: [stakedRead.data ?? 0n],
+    query: {
+      enabled: Boolean(account && stakedRead.data),
+      refetchInterval: 12_000,
+    },
+  });
+
   const { writeContractAsync, isPending } = useWriteContract();
   const receipt = useWaitForTransactionReceipt({ hash: txHash });
 
   const totalStaked = totalStakedRead.data ?? 0n;
   const staked = stakedRead.data ?? 0n;
+  const stakedAssets = stakedAssetsRead.data ?? 0n;
+  const totalStakedAssets = totalStakedAssetsRead.data ?? 0n;
   const pending = pendingRead.data ?? 0n;
   const bbBalance = bbBalanceRead.data ?? 0n;
   const bbAllowance = bbAllowanceRead.data ?? 0n;
@@ -135,7 +160,7 @@ export default function StakeForm() {
 
   const tvlUsd =
     wfusePrice !== null
-      ? (Number(totalStaked) / 1e18) * wfusePrice
+      ? (Number(totalStakedAssets) / 1e18) * wfusePrice
       : null;
 
   const available = mode === "deposit" ? bbBalance : staked;
@@ -157,10 +182,12 @@ export default function StakeForm() {
 
   const refetchAll = () => {
     void totalStakedRead.refetch();
+    void totalStakedAssetsRead.refetch();
     void rewardRateRead.refetch();
     void maxSwapRead.refetch();
     void swappedRead.refetch();
     void stakedRead.refetch();
+    void stakedAssetsRead.refetch();
     void pendingRead.refetch();
     void bbBalanceRead.refetch();
     void bbAllowanceRead.refetch();
@@ -258,15 +285,19 @@ export default function StakeForm() {
         <div className="glass rounded-2xl p-4">
           <p className="label mb-0">Total Staked</p>
           <p className="mt-3 font-mono text-2xl text-white">
-            {formatAmount(totalStaked)} bbWFUSE
+            {formatAmount(totalStakedAssets)} WFUSE
           </p>
           <p className="mt-1 font-mono text-[9px] text-faint">
+            {formatAmount(totalStaked)} bbWFUSE ·{" "}
             {tvlUsd === null ? "TVL: —" : `TVL: ${formatUsd(tvlUsd)}`}
           </p>
         </div>
         <div className="glass rounded-2xl p-4">
           <p className="label mb-0">My Stake</p>
           <p className="mt-3 font-mono text-2xl text-white">
+            {formatAmount(stakedAssets)} WFUSE
+          </p>
+          <p className="mt-1 font-mono text-[9px] text-faint">
             {formatAmount(staked)} bbWFUSE
           </p>
         </div>
