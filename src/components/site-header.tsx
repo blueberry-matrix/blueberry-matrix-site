@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const LINKS = [
   { label: "Vault", href: "/vault" },
   { label: "Stake", href: "/stake" },
@@ -32,7 +30,7 @@ export default function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-brand/15">
             <Image
-              src={`${BASE_PATH}/berry-logo.svg`}
+              src="/berry-logo.svg"
               alt="Blueberry Matrix"
               width={28}
               height={28}
