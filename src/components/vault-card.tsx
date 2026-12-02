@@ -83,12 +83,6 @@ export default function VaultCard({
               {config.asset.symbol}
             </p>
           </div>
-          <div>
-            <p className="label">Available shares</p>
-            <p className="font-mono text-sm text-white">
-              {formatUnits(data.userShares, 18)} {config.shareSymbol}
-            </p>
-          </div>
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
