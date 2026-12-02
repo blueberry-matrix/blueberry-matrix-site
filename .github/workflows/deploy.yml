@@ -1,76 +1,69 @@
-"use client";
+name: Deploy to GitHub Pages
 
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { motion } from "framer-motion";
+on:
+  push:
+    branches: [main]
 
-const LINKS = [
-  { label: "Vault", href: "/vault" },
-  { label: "Stake", href: "/stake" },
-  { label: "Points", href: "/points" },
-  { label: "Swap", href: "/swap" },
-  { label: "Network", href: "/network" },
-  { label: "Tokenomics", href: "/tokenomics" },
-  { label: "Governance", href: "/governance" },
-];
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-export default function SiteHeader() {
-  const pathname = usePathname();
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
-  return (
-    <motion.header
-      initial={{ opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5"
-    >
-      <div className="mx-auto flex max-w-[1440px] items-center gap-3 rounded-2xl border border-white/[0.08] bg-ink/70 px-3 py-2.5 shadow-glass backdrop-blur-2xl md:px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-brand/15">
-            <Image
-              src="/berry-logo.svg"
-              alt="Blueberry Matrix"
-              width={28}
-              height={28}
-              priority
-            />
-          </span>
-          <span className="hidden leading-none sm:block">
-            <span className="block font-display text-[13px] font-semibold tracking-[-0.02em] text-white">
-              Blueberry Matrix
-            </span>
-            <span className="mt-1 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-              <i className="h-1 w-1 rounded-full bg-brand shadow-[0_0_8px_#875cff]" />
-              Fuse Mainnet
-            </span>
-          </span>
-        </Link>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-        <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
-          {LINKS.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-medium transition-colors ${
-                  active
-                    ? "bg-white/[0.07] text-white"
-                    : "text-muted hover:bg-white/[0.04] hover:text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+      - name: Detect frontend directory
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f frontend/package.json ]; then
+            echo "dir=frontend" >> "$GITHUB_OUTPUT"
+          else
+            echo "No package.json at repository root or frontend/package.json" >&2
+            exit 1
+          fi
 
-        <div className="shrink-0">
-          <ConnectButton showBalance={false} chainStatus="icon" />
-        </div>
-      </div>
-    </motion.header>
-  );
-}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: ${{ steps.detect.outputs.dir }}
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        working-directory: ${{ steps.detect.outputs.dir }}
+        env:
+          NEXT_PUBLIC_LIMIT_ORDER_MANAGER_ADDRESS: ${{ vars.V4_LIMIT_ORDER_MANAGER }}
+          NEXT_PUBLIC_LIMIT_ORDER_MANAGER_DEPLOY_BLOCK: ${{ vars.V4_LIMIT_ORDER_MANAGER_DEPLOY_BLOCK }}
+          NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: ${{ secrets.WALLETCONNECT_PROJECT_ID }}
+          NEXT_PUBLIC_STAKING_OWNER: ${{ secrets.NEXT_PUBLIC_STAKING_OWNER }}
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.detect.outputs.dir }}/out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
