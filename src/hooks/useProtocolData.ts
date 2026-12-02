@@ -50,8 +50,8 @@ export type ProtocolOrder = {
 type VaultCall = {
   address: Address;
   abi: typeof VAULT_ABI;
-  functionName: "asset" | "totalAssets" | "totalSupply" | "balanceOf";
-  args?: readonly [Address];
+  functionName: "asset" | "totalAssets" | "totalSupply" | "balanceOf" | "convertToAssets";
+  args?: readonly [Address] | readonly [bigint];
 };
 
 function bigintValue(value: unknown): bigint {
@@ -109,6 +109,25 @@ export function useProtocolData() {
     contracts: vaultCalls,
     allowFailure: true,
     query: { refetchInterval: THIRTY_SECONDS },
+  });
+
+  const userAssetCalls = useMemo<VaultCall[]>(() => {
+    if (!vaultReads.data) return [];
+    return VAULTS.map((vault, index) => ({
+      address: vault.address,
+      abi: VAULT_ABI,
+      functionName: "convertToAssets" as const,
+      args: [bigintValue(vaultReads.data?.[index * 4 + 3]?.result)] as const,
+    }));
+  }, [vaultReads.data]);
+
+  const userAssetReads = useReadContracts({
+    contracts: userAssetCalls,
+    allowFailure: true,
+    query: {
+      enabled: userAssetCalls.length > 0,
+      refetchInterval: THIRTY_SECONDS,
+    },
   });
 
   const activeIdsRead = useReadContract({
@@ -192,7 +211,14 @@ export function useProtocolData() {
           totalSupply > 0n
             ? Number(totalAssets) / Number(totalSupply)
             : 0;
-        const userAssets = BigInt(Math.floor(Number(userShares) * pricePerShare));
+        const convertedAssets =
+          userAssetReads.data?.[index]?.result;
+        const userAssets =
+          typeof convertedAssets === "bigint"
+            ? convertedAssets
+            : totalSupply > 0n
+              ? (userShares * totalAssets) / totalSupply
+              : userShares;
         const assetAmount = Number(
           totalAssets / 10n ** BigInt(asset.decimals),
         );
@@ -314,6 +340,7 @@ export function useProtocolData() {
 
   const refetch = () => {
     void vaultReads.refetch();
+    void userAssetReads.refetch();
     void activeIdsRead.refetch();
     void orderReads.refetch();
     void executableReads.refetch();
