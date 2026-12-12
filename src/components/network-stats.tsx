@@ -83,7 +83,7 @@ export default function NetworkStats() {
     <section className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <article key={stat.label} className="glass rounded-2xl p-4">
+          <article key={stat.label} className="stat-tile">
             <p className="label mb-0">{stat.label}</p>
             <p className="mt-3 font-mono text-2xl font-semibold tracking-[-0.05em] text-white">
               {stat.value}
@@ -94,7 +94,7 @@ export default function NetworkStats() {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-6">
           <div className="flex items-center justify-between gap-3">
             <p className="label mb-0">TVL breakdown</p>
             <p className="font-mono text-[9px] text-faint">{updatedAt}</p>
@@ -132,7 +132,7 @@ export default function NetworkStats() {
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-6">
           <p className="label">CoinGecko prices</p>
           <div className="mt-2 space-y-2">
             <div className="flex items-center justify-between">

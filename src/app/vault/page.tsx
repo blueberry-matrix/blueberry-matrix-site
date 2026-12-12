@@ -40,7 +40,7 @@ export default function VaultPage() {
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        <div className="glass rounded-2xl p-4">
+        <div className="stat-tile">
           <p className="label">Combined vault TVL</p>
           <p className="mt-2 font-mono text-xl text-white">
             {isLoading || pricesLoading
@@ -57,11 +57,11 @@ export default function VaultPage() {
                 : "—"}
           </p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="stat-tile">
           <p className="label">Active vaults</p>
           <p className="mt-2 font-mono text-xl text-white">{vaults.length}</p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="stat-tile">
           <p className="label">Share standard</p>
           <p className="mt-2 font-mono text-xl text-white">ERC-4626</p>
         </div>
@@ -72,7 +72,7 @@ export default function VaultPage() {
           ? Array.from({ length: 2 }).map((_, index) => (
               <div
                 key={index}
-                className="glass h-[340px] animate-pulse rounded-2xl bg-white/[0.02]"
+                className="glass h-[340px] animate-pulse rounded-3xl bg-white/[0.02]"
               />
             ))
           : vaults.map((vault) => (

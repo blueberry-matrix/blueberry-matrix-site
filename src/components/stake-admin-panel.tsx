@@ -108,7 +108,7 @@ export default function StakeAdminPanel({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <section
-      className="mt-8 rounded-2xl border border-brand/60 bg-[#111] p-4 md:p-6"
+      className="mt-8 rounded-3xl border border-brand/60 bg-[#111] p-4 md:p-6"
       style={{ borderColor: "#875cff" }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

@@ -22,10 +22,32 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(1000px 600px at 50% -12%, rgba(135, 92, 255, 0.14), transparent 62%),
+    radial-gradient(1000px 600px at 50% -12%, rgba(135, 92, 255, 0.16), transparent 62%),
+    radial-gradient(700px 500px at 100% 100%, rgba(139, 92, 246, 0.06), transparent 60%),
     var(--ink);
   color: var(--fog);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Film grain — subtle texture so flat dark areas don't feel dead. */
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Subtle focus ring for keyboard users, consistent with the brand accent. */
+:focus-visible {
+  outline: 2px solid rgba(135, 92, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 ::selection {
@@ -49,7 +71,24 @@ body {
 
 @layer components {
   .glass {
-    @apply border border-white/[0.08] bg-white/[0.03] shadow-glass backdrop-blur-2xl;
+    @apply relative border border-white/[0.08] bg-white/[0.03] shadow-glass backdrop-blur-2xl transition-all duration-300;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 55%, rgba(135, 92, 255, 0.05));
+  }
+
+  /* Soft top edge highlight — reads as a lit glass panel. */
+  .glass::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 12px auto;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  }
+
+  .glass:hover {
+    @apply border-white/[0.14];
+    box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(135, 92, 255, 0.12);
   }
 
   .page-shell {
@@ -61,19 +100,222 @@ body {
   }
 
   .field {
-    @apply w-full rounded-xl border border-white/[0.1] bg-black/20 px-3 py-3 font-mono text-sm text-white outline-none transition-colors placeholder:text-faint focus:border-brand/60 focus:ring-2 focus:ring-brand/15;
+    @apply w-full rounded-2xl border border-white/[0.1] bg-black/25 px-4 py-3.5 font-mono text-sm text-white outline-none transition-colors placeholder:text-faint focus:border-brand/60 focus:ring-2 focus:ring-brand/15;
   }
 
   .label {
     @apply mb-2 block font-mono text-[9px] uppercase tracking-[0.18em] text-faint;
   }
 
+  /* Pill CTAs — Solid / Sushi style fully-rounded buttons. */
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl bg-brand px-4 py-3 text-[12px] font-bold text-white shadow-brand transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-6 py-3.5 text-[12px] font-bold tracking-wide text-white shadow-brand transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(135,92,255,0.4)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+    background-image: linear-gradient(160deg, #9b74ff 0%, #875cff 45%, #6d43e8 100%);
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    transform: translateX(-40%);
+  }
+
+  .btn-primary:hover::after {
+    opacity: 1;
+    transform: translateX(40%);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-3 text-[12px] font-semibold text-white/80 transition-colors hover:border-white/[0.2] hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] px-6 py-3.5 text-[12px] font-semibold tracking-wide text-white/80 backdrop-blur-sm transition-all duration-200 hover:border-brand/40 hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .tab {
+    @apply flex-1 rounded-full px-4 py-2.5 text-[11px] font-semibold tracking-wide transition-all duration-200;
+  }
+
+  .tab-active {
+    @apply bg-white/[0.1] text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset];
+  }
+
+  .tab-idle {
+    @apply text-muted hover:bg-white/[0.04] hover:text-white;
+  }
+
+  /* Large soft cards — Sushi rounded-3xl + glass depth. */
+  .stat-tile {
+    @apply glass rounded-3xl p-6;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stat-tile:hover {
+    transform: translateY(-3px);
+  }
+
+  .feature-index {
+    @apply font-mono text-[10px] tracking-[0.2em] text-brand-soft/80;
+  }
+
+  .title-glow {
+    text-shadow: 0 0 48px rgba(135, 92, 255, 0.35), 0 0 96px rgba(135, 92, 255, 0.12);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(105deg, #b8a4ff 0%, #d4c4ff 40%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .divider-glow {
+    background: linear-gradient(90deg, rgba(135, 92, 255, 0.45), rgba(135, 92, 255, 0.08), transparent);
+  }
+
+  .header-shell {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%), linear-gradient(90deg, rgba(135, 92, 255, 0.06), transparent 30%, transparent 70%, rgba(135, 92, 255, 0.06));
+  }
+
+  /* Chip pills for tags / status badges. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted;
+  }
+
+  .chip-live {
+    @apply border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-200;
+  }
+
+  /* Cursor-following glow inside cards. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(135, 92, 255, 0.14),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 0;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .live-dot {
+    box-shadow: 0 0 0 0 rgba(135, 92, 255, 0.55);
+    animation: pulse-ring 1.8s ease-out infinite;
+  }
+
+  .chip-live .live-dot {
+    background: #34d399;
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+    animation-name: pulse-ring-green;
+  }
+
+  .cta-panel {
+    background:
+      linear-gradient(160deg, rgba(135, 92, 255, 0.14), rgba(9, 9, 11, 0.4) 55%),
+      rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+  }
+
+  /* Infinite product ticker */
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(135, 92, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(135, 92, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(135, 92, 255, 0);
+  }
+}
+
+@keyframes pulse-ring-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(8px, -28px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes float-fast {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-6px, -12px, 0);
   }
 }
 

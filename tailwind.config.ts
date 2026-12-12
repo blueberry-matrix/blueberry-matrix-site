@@ -27,11 +27,26 @@ const config: Config = {
       },
       animation: {
         drift: "drift 9s ease-in-out infinite",
+        float: "float 5s ease-in-out infinite",
+        "float-slow": "float-slow 8s ease-in-out infinite",
+        "float-fast": "float-fast 3.5s ease-in-out infinite",
       },
       keyframes: {
         drift: {
           "0%, 100%": { transform: "translate3d(0,0,0)" },
           "50%": { transform: "translate3d(0,-14px,0)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translate3d(0,0,0)", opacity: "0.55" },
+          "50%": { transform: "translate3d(0,-18px,0)", opacity: "1" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translate3d(0,0,0)", opacity: "0.4" },
+          "50%": { transform: "translate3d(8px,-28px,0)", opacity: "0.9" },
+        },
+        "float-fast": {
+          "0%, 100%": { transform: "translate3d(0,0,0)" },
+          "50%": { transform: "translate3d(-6px,-12px,0)" },
         },
       },
     },

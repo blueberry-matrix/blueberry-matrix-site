@@ -105,7 +105,7 @@ export default function WithdrawModal({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center">
-      <div className="glass w-full max-w-md rounded-2xl p-5">
+      <div className="glass w-full max-w-md rounded-3xl p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="label mb-0">Withdraw</p>

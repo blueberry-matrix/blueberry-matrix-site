@@ -24,7 +24,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
     return (
       <div className="min-h-screen bg-ink">
         <div className="mx-auto h-16 max-w-[1440px] px-4 pt-3">
-          <div className="h-14 rounded-2xl border border-white/[0.06] bg-white/[0.02]" />
+          <div className="h-14 rounded-3xl border border-white/[0.06] bg-white/[0.02]" />
         </div>
       </div>
     );

@@ -51,15 +51,15 @@ export default function PointsPage() {
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label">Base rate</p>
           <p className="mt-2 font-mono text-xl text-white">1.0 / WFUSE / day</p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label">BERRY bonus</p>
           <p className="mt-2 font-mono text-xl text-brand-soft">+0.2 / WFUSE / day</p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label">30-day loyalty</p>
           <p className="mt-2 font-mono text-xl text-white">+1.0 / WFUSE / day</p>
           <p className="mt-1 font-mono text-[9px] text-faint">max 2.2 per WFUSE/day</p>
@@ -67,7 +67,7 @@ export default function PointsPage() {
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="glass rounded-2xl p-5">
+        <div className="glass rounded-3xl p-5">
           <p className="label">Points calculator</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div>
@@ -118,7 +118,7 @@ export default function PointsPage() {
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-5">
+        <div className="glass rounded-3xl p-5">
           <p className="label">Leaderboard</p>
           <div className="mt-3 divide-y divide-white/[0.06]">
             {LEADERBOARD.map((row, index) => (
@@ -149,7 +149,7 @@ export default function PointsPage() {
         </div>
       </div>
 
-      <div className="mt-5 glass rounded-2xl p-5">
+      <div className="mt-5 glass rounded-3xl p-5">
         <p className="label">Formula</p>
         <pre className="mt-3 overflow-x-auto font-mono text-[10px] leading-6 text-muted">
 {`daily = deposited_wfuse * 1.0

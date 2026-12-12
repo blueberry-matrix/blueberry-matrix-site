@@ -98,7 +98,7 @@ export default function MyOrdersList({
 
   if (!isManagerConfigured()) {
     return (
-      <div className="glass rounded-2xl p-5 text-[12px] text-muted">
+      <div className="glass rounded-3xl p-5 text-[12px] text-muted">
         V4LimitOrderManager не настроен. Добавь адрес в переменную окружения.
       </div>
     );
@@ -106,7 +106,7 @@ export default function MyOrdersList({
 
   if (!isConnected) {
     return (
-      <div className="glass rounded-2xl p-5 text-[12px] text-muted">
+      <div className="glass rounded-3xl p-5 text-[12px] text-muted">
         Подключи кошелёк, чтобы увидеть свои активные ордера.
       </div>
     );
@@ -114,7 +114,7 @@ export default function MyOrdersList({
 
   if (mine.length === 0) {
     return (
-      <div className="glass rounded-2xl p-8 text-center">
+      <div className="glass rounded-3xl p-8 text-center">
         <p className="font-display text-lg font-semibold text-white">
           No active orders
         </p>
@@ -155,7 +155,7 @@ export default function MyOrdersList({
         const range = orderPriceRange(order);
 
         return (
-          <article key={order.orderId} className="glass rounded-2xl p-4">
+          <article key={order.orderId} className="glass rounded-3xl p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">

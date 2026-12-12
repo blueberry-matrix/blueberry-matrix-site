@@ -36,7 +36,7 @@ export default function VaultCard({
 
   return (
     <>
-      <article className="glass rounded-2xl p-5">
+      <article className="stat-tile">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="label">Vault</p>
@@ -47,9 +47,7 @@ export default function VaultCard({
               {config.shareSymbol}
             </p>
           </div>
-          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-emerald-200">
-            Live
-          </span>
+          <span className="chip chip-live">Live</span>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/[0.07] pt-4">

@@ -494,7 +494,7 @@ export default function LimitOrderForm({
     : "1 TOKEN0 = … TOKEN1";
 
   return (
-    <div className="glass rounded-2xl p-4 md:p-6">
+    <div className="glass rounded-3xl p-4 md:p-6">
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <div className="mb-2 flex items-center justify-between">

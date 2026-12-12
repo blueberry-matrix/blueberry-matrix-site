@@ -282,7 +282,7 @@ export default function StakeForm() {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label mb-0">Total Staked</p>
           <p className="mt-3 font-mono text-2xl text-white">
             {formatAmount(totalStakedAssets)} WFUSE
@@ -292,7 +292,7 @@ export default function StakeForm() {
             {tvlUsd === null ? "TVL: —" : `TVL: ${formatUsd(tvlUsd)}`}
           </p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label mb-0">My Stake</p>
           <p className="mt-3 font-mono text-2xl text-white">
             {formatAmount(stakedAssets)} WFUSE
@@ -301,13 +301,13 @@ export default function StakeForm() {
             {formatAmount(staked)} bbWFUSE
           </p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label mb-0">Pending Berry</p>
           <p className="mt-3 font-mono text-2xl text-brand-soft">
             {formatAmount(pending, 6)} BERRY
           </p>
         </div>
-        <div className="glass rounded-2xl p-4">
+        <div className="glass rounded-3xl p-4">
           <p className="label mb-0">Reward Rate</p>
           <p className="mt-3 font-mono text-2xl text-white">
             {formatAmount(rewardRateRead.data)} / day
@@ -320,7 +320,7 @@ export default function StakeForm() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr]">
-        <div className="glass rounded-2xl p-4 md:p-6">
+        <div className="glass rounded-3xl p-4 md:p-6">
           <div className="flex rounded-xl border border-white/[0.08] p-1">
             {(["deposit", "withdraw"] as Mode[]).map((item) => (
               <button
@@ -403,7 +403,7 @@ export default function StakeForm() {
           </button>
         </div>
 
-        <div className="glass rounded-2xl p-4 md:p-6">
+        <div className="glass rounded-3xl p-4 md:p-6">
           <p className="label">How it works</p>
           <ul className="mt-3 space-y-3 text-[11px] leading-5 text-muted">
             <li>Stake the existing bbWFUSE receipt token; it is not minted here.</li>

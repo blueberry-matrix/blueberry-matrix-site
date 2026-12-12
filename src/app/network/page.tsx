@@ -26,7 +26,7 @@ export default function NetworkPage() {
       <div className="mt-5 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
         <ContractAddresses />
 
-        <section className="glass rounded-2xl p-5">
+        <section className="glass rounded-3xl p-5">
           <p className="label">Tokens</p>
           <div className="mt-2 divide-y divide-white/[0.06]">
             {Object.values(TOKENS).map((token) => (

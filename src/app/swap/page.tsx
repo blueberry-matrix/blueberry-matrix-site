@@ -29,10 +29,10 @@ export default function SwapPage() {
           <span className="h-px w-8 bg-brand/70" />
           Limit orders · Algebra V4
         </div>
-        <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-white">
+        <h1 className="title-glow mt-5 font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-white">
           Set the price.
           <br />
-          <span className="text-brand-soft">Let the pool work.</span>
+          <span className="gradient-text">Let the pool work.</span>
         </h1>
         <p className="mt-5 max-w-[560px] text-[13px] leading-6 text-muted">
           A limit order is a single-sided position created outside the current
@@ -41,17 +41,13 @@ export default function SwapPage() {
         </p>
       </div>
 
-      <div className="mt-8 flex gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1">
+      <div className="mt-8 flex gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5 backdrop-blur-xl">
         {TABS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
-            className={`flex-1 rounded-lg px-3 py-2 text-[11px] font-semibold transition-colors ${
-              tab === item.id
-                ? "bg-white/[0.08] text-white"
-                : "text-muted hover:text-white"
-            }`}
+            className={`tab ${tab === item.id ? "tab-active" : "tab-idle"}`}
           >
             {item.label}
           </button>
@@ -67,7 +63,7 @@ export default function SwapPage() {
           )}
 
           {tab === "history" && (
-            <div className="glass rounded-2xl p-8 text-center">
+            <div className="glass rounded-3xl p-8 text-center">
               <p className="font-display text-lg font-semibold text-white">
                 History is coming soon
               </p>
@@ -81,14 +77,14 @@ export default function SwapPage() {
         </div>
 
         <aside className="space-y-3">
-          <div className="glass rounded-2xl p-4">
+          <div className="glass rounded-3xl p-4">
             <p className="label">Strict direction</p>
             <p className="text-[11px] leading-5 text-muted">
               Range above current tick → deposit token0. Range below current
               tick → deposit token1. An in-range range is rejected.
             </p>
           </div>
-          <div className="glass rounded-2xl p-4">
+          <div className="glass rounded-3xl p-4">
             <p className="label">Execution</p>
             <p className="text-[11px] leading-5 text-muted">
               The keeper closes the position after price crosses the entire

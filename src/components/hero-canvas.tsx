@@ -9,17 +9,30 @@ function Field() {
   const ref = useRef<Points>(null);
 
   const geometry = useMemo(() => {
-    const count = 700;
+    const count = 900;
     const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const brand = new THREE.Color("#875cff");
+    const soft = new THREE.Color("#c4b5fd");
+    const deep = new THREE.Color("#4c1d95");
+
     for (let i = 0; i < count; i += 1) {
-      const radius = 2 + Math.random() * 5;
+      const radius = 2 + Math.random() * 5.5;
       const angle = Math.random() * Math.PI * 2;
       positions[i * 3] = Math.cos(angle) * radius;
       positions[i * 3 + 1] = Math.sin(angle) * radius * 0.6;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 3;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 3.2;
+
+      const mix = Math.random();
+      const c = mix > 0.65 ? soft : mix > 0.25 ? brand : deep;
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
     }
+
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     return g;
   }, []);
 
@@ -33,10 +46,10 @@ function Field() {
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        color="#875cff"
-        size={0.035}
+        size={0.04}
+        vertexColors
         transparent
-        opacity={0.7}
+        opacity={0.75}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
       />

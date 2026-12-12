@@ -56,7 +56,7 @@ export default function ContractAddresses() {
   };
 
   return (
-    <section className="glass overflow-hidden rounded-2xl">
+    <section className="glass overflow-hidden rounded-3xl">
       <div className="border-b border-white/[0.07] px-5 py-4">
         <p className="label mb-0">Contract addresses</p>
       </div>

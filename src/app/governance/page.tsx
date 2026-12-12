@@ -22,7 +22,7 @@ export default function GovernancePage() {
           ["Status", "In preparation"],
           ["Chain", "Fuse Mainnet"],
         ].map(([label, value]) => (
-          <div key={label} className="glass rounded-2xl p-5">
+          <div key={label} className="glass rounded-3xl p-5">
             <p className="label">{label}</p>
             <p className="mt-3 font-display text-xl font-semibold text-white">
               {value}

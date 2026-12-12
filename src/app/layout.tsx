@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import AppProviders from "@/components/app-providers";
 import AppToaster from "@/components/app-toaster";
+import MatrixRain from "@/components/matrix-rain";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import SmoothScroll from "@/components/smooth-scroll";
@@ -45,11 +46,14 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-ink font-sans text-fog antialiased">
+        <MatrixRain opacity={0.06} />
         <AppProviders>
           <SmoothScroll>
-            <SiteHeader />
-            <main className="min-h-screen pt-24">{children}</main>
-            <SiteFooter />
+            <div className="relative z-10">
+              <SiteHeader />
+              <main className="min-h-screen pt-24">{children}</main>
+              <SiteFooter />
+            </div>
             <AppToaster />
           </SmoothScroll>
         </AppProviders>

@@ -21,14 +21,14 @@ export default function SiteHeader() {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -14 }}
+      initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5"
     >
-      <div className="mx-auto flex max-w-[1440px] items-center gap-3 rounded-2xl border border-white/[0.08] bg-ink/70 px-3 py-2.5 shadow-glass backdrop-blur-2xl md:px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-brand/15">
+      <div className="header-shell mx-auto flex max-w-[1440px] items-center gap-3 rounded-full border border-white/[0.08] bg-ink/75 px-3 py-2 shadow-glass backdrop-blur-2xl md:px-4">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-brand/15 transition-colors duration-300 group-hover:border-brand/40 group-hover:bg-brand/25">
             <Image
               src="/berry-logo.svg"
               alt="Blueberry Matrix"
@@ -55,10 +55,10 @@ export default function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-medium transition-colors ${
+                className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-medium transition-all duration-200 ${
                   active
-                    ? "bg-white/[0.07] text-white"
-                    : "text-muted hover:bg-white/[0.04] hover:text-white"
+                    ? "bg-white/[0.1] text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]"
+                    : "text-muted hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
                 {link.label}

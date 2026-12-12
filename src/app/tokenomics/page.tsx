@@ -63,7 +63,7 @@ export default function TokenomicsPage() {
       </p>
 
       <section className="mt-8 grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="glass rounded-2xl p-5">
+        <div className="glass rounded-3xl p-5">
           <p className="label">BERRY allocation</p>
           <div className="mx-auto mt-4 max-w-[260px]">
             <svg viewBox="0 0 120 120" className="h-auto w-full -rotate-90">
@@ -112,7 +112,7 @@ export default function TokenomicsPage() {
           </div>
         </div>
 
-        <div className="glass overflow-hidden rounded-2xl">
+        <div className="glass overflow-hidden rounded-3xl">
           <div className="border-b border-white/[0.07] p-5">
             <p className="label mb-0">BERRY Token Distribution</p>
             <p className="mt-1 font-mono text-[10px] text-faint">
