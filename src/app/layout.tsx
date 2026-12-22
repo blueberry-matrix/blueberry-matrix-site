@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import AppProviders from "@/components/app-providers";
 import AppToaster from "@/components/app-toaster";
+import IntroSplash from "@/components/intro-splash";
 import MatrixRain from "@/components/matrix-rain";
+import RouteTransition from "@/components/route-transition";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import SmoothScroll from "@/components/smooth-scroll";
+import SwipeNavigator from "@/components/swipe-navigator";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,12 +49,16 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-ink font-sans text-fog antialiased">
+        <IntroSplash />
         <MatrixRain opacity={0.06} />
+        <SwipeNavigator />
         <AppProviders>
           <SmoothScroll>
             <div className="relative z-10">
               <SiteHeader />
-              <main className="min-h-screen pt-24">{children}</main>
+              <RouteTransition>
+                <main className="min-h-screen pt-24">{children}</main>
+              </RouteTransition>
               <SiteFooter />
             </div>
             <AppToaster />
